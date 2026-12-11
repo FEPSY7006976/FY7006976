@@ -10,31 +10,172 @@
   <script src="https://www.gstatic.com/charts/loader.js"></script>
 
   <style>
-    table { font-family: arial, sans-serif; border-collapse: collapse; width: 30%; }
-    td, th { border: 1px solid #dddddd; text-align: left; padding: 8px; }
-    tr:nth-child(even) { background-color: #dddddd; }
-    p.ex1, div.ex1, pre.ex1 { margin-left: 10%; margin-right: 10%; }
-    table.data { width: 80%; margin-left: 10%; }
-    pre { white-space: pre-wrap; font-family: inherit; font-size: inherit; }
-    img { max-width: 100%; height: auto; }
+    /* Dark theme */
+    html {
+      background-color: #111315;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    body {
+      background-color: #191c20;
+      color: #e6e9ed;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 4%;
+    }
+    h1, h2, h3, h4 { font-family: Arial, sans-serif; line-height: 1.35; }
+    .page-header {
+      background-color: #24272b;
+      border-top: 5px solid #eab54d;
+      border-radius: 6px;
+      padding: 25px 30px;
+      margin: 20px 0 28px;
+    }
+    .page-header h1 { font-size: 24px; color: #eab54d; margin: 0 0 8px; }
+    .page-header h2 { color: #d2d6db; font-size: 17px; margin: 0 0 15px; }
+    .page-header .paper-title {
+      color: #ffffff;
+      font-size: clamp(26px, 3vw, 38px);
+      margin: 18px 0 0;
+    }
+    hr { border: 0; border-top: 1px solid #44494f; margin: 26px 0; }
+
+    
+    h3[id] {
+      color: #eab54d;
+      background-color: #24272b;
+      border-left: 5px solid #eab54d;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin: 30px 0 14px;
+      font-size: 24px;
+      scroll-margin-top: 16px;
+    }
+    h4 {
+      color: #f0c76c;
+      font-size: 19px;
+      margin: 25px 5% 8px;
+    }
+    p.ex1, div.ex1, pre.ex1 { margin-left: 5%; margin-right: 5%; }
+    p.ex1 { margin-top: 12px; margin-bottom: 18px; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: inherit;
+      font-size: inherit;
+    }
+    #Abstract_Text, #References + pre {
+      background-color: #24272b;
+      border: 1px solid #41464b;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    a { color: #f0c76c; text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: #fff0bd; }
+    a:focus-visible, button:focus-visible, video:focus-visible {
+      outline: 3px solid #eab54d;
+      outline-offset: 3px;
+    }
+    span[id^="ref"]:target {
+      background-color: #51401f;
+      color: #ffffff;
+    }
+
+    /*  table of contents */
+    #contents { margin: 20px auto; max-width: 680px; }
+    table { font-family: Arial, sans-serif; border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #45494e; text-align: left; padding: 12px; }
+    th { background-color: #eab54d; color: #17191b; font-weight: bold; }
+    tr:nth-child(odd) td { background-color: #24272b; }
+    tr:nth-child(even) td { background-color: #2e3237; }
+    #contents h3 { font-size: 20px; color: #17191b; margin: 0; }
+    #contents td { padding: 0; }
+    #contents td a {
+      display: block;
+      color: #f0c76c;
+      padding: 10px 16px;
+      text-decoration: none;
+    }
+    #contents td a:hover, #contents td a:focus-visible {
+      background-color: #eab54d;
+      color: #17191b;
+    }
+
+    /* Table 1 and Figure 1 */
+    table.data { width: 90%; margin: 16px auto 24px; }
+    table.data td { overflow-wrap: anywhere; }
+    table.data tr:hover td { background-color: #383c40; }
+    #chart_div {
+      margin: 25px auto;
+      background-color: #24272b;
+      border: 1px solid #41464b;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+    
+    video {
+      display: block;
+      width: 800px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin: 24px auto 36px;
+      background-color: #08090a;
+      border: 2px solid #eab54d;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    #last-updated, #totalWordCount { text-align: center; color: #d2d6db; }
+    #last-updated {
+      border-top: 1px solid #44494f;
+      padding-top: 20px;
+    }
+    button {
+      background-color: #eab54d;
+      color: #17191b;
+      border: 0;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background-color: #f6d58e; }
+
     @media (max-width: 600px) {
+      body { padding: 12px; }
+      .page-header { padding: 16px; }
       p.ex1, div.ex1, pre.ex1 { margin-left: 0; margin-right: 0; }
+      h4 { margin-left: 0; margin-right: 0; }
       table, table.data { width: 100%; margin-left: 0; }
+      table.data { table-layout: fixed; font-size: 13px; }
+      td, th { padding: 7px; overflow-wrap: anywhere; }
+      #chart_div { width: 100% !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 
-<body style="background-color:#FFFFFF; margin-left:50px;">
+<body>
 
   <img src="WebBanner.png" alt="Banner" width="1200" height="300">
-  <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-  <h2>Student URN: 7006976</h2>
-  <hr>
-  <h2 style="font-family:calibri;"><b>Conference paper: To what extent does active aerodynamics improve supercar performance?</b></h2>
-  <hr>
+  <header class="page-header">
+    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+    <h2>Student URN: 7006976</h2>
+    <hr>
+    <h2 class="paper-title"><b>Conference paper: To what extent does active aerodynamics improve supercar performance?</b></h2>
+  </header>
 
   <!-- Table of contents -->
-  <div class="ex1">
+  <div class="ex1" id="contents">
   <table>
     <tr><th><h3>Table of contents</h3></th></tr>
     <tr><td><a href="#Abstract">Abstract</a></td></tr>
@@ -42,6 +183,7 @@
     <tr><td><a href="#Analysis">Analysis and discussion</a></td></tr>
     <tr><td><a href="#Conclusion">Conclusion</a></td></tr>
     <tr><td><a href="#References">References</a></td></tr>
+    <tr><td><a href="#Presentation">Presentation</a></td></tr>
   </table>
   </div>
   <hr>
@@ -142,7 +284,8 @@ The evidence suggests that active aerodynamics improves supercar performance to 
 <span id="ref5">Loução, R., Duarte, G.O. and Mendes, M.J.G.C. (2022) ‘Aerodynamic study of a drag reduction system and its actuation system for a Formula Student competition car’, <em>Fluids</em>, 7(9), article 309. doi: <a href="https://doi.org/10.3390/fluids7090309" target="_blank">10.3390/fluids7090309</a>.</span></pre>
   <hr>
 
-  <!-- Presentation video-->
+  <!-- Presentation  -->
+  <h3 id="Presentation">Presentation</h3>
   <video src="ENG0018 – Active aerodynamics and supercar performance(1).mp4" width="800" height="450" controls></video>
   
 
@@ -173,9 +316,22 @@ The evidence suggests that active aerodynamics improves supercar performance to 
 
       var options = {
         title: 'Reported percentage changes with active aerodynamics',
-        hAxis: { title: 'Change (%)' },
-        vAxis: { title: 'Reported measure' },
-        colors: ['#3366cc'],
+        backgroundColor: '#24272b',
+        titleTextStyle: { color: '#ffffff', fontSize: 15 },
+        hAxis: {
+          title: 'Change (%)',
+          textStyle: { color: '#e6e9ed', fontSize: 12 },
+          titleTextStyle: { color: '#e6e9ed' },
+          gridlines: { color: '#44494f' },
+          baselineColor: '#a6a9ad'
+        },
+        vAxis: {
+          title: 'Reported measure',
+          textStyle: { color: '#e6e9ed', fontSize: 11 },
+          titleTextStyle: { color: '#e6e9ed' }
+        },
+        chartArea: { left: '40%', top: 55, width: '54%', height: '65%' },
+        colors: ['#eab54d'],
         legend: 'none'
       };
 
